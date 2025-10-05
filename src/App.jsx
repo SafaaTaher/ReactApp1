@@ -2,10 +2,18 @@
 import classes from "./App.module.css";
 import TheFooter from "./components/TheFooter/TheFooter";
 import TheHeader from "./components/TheHeader/TheHeader";
+import "./App.css";
+
+const headerlinks =[
+  {LinkName: "shop" , path: "/shop"},
+  {LinkName: "On Sale" , path: "/on-sale"},
+];
+  
+
 function App() {
   return (
     <div className={classes.app}>
-      <TheHeader />
+      <TheHeader header_links={headerlinks}/>
       <main>
         <section>
           <h1>Hello React js</h1>
