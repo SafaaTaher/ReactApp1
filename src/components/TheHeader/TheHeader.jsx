@@ -1,23 +1,27 @@
+// import { useEffect } from "react";
 import "./TheHeader.css"
-function TheHeader({headerlinks}){
-  console.log("Header Props :" , headerlinks );
+
+
+function TheHeader({headerLinks}){
+
+
+  
   return(
     <header>
       <nav>
         <ul>
           {20 * 30}; 
           {/* will display 600 in html */}
-          { headerlinks.map(
-            ({title , path})=>{
-              return  <a href ={path}> {title}</a>
-              
-            }
-          )
-
+          {headerLinks.map(
+              ({title , path}) =>{
+                return(
+                  <li key={path}>
+                    <a href={path}>{title}</a>
+                  </li>
+                  );
+              }
+            )
           }
-          <li>Home</li>
-          <li>About</li>
-          <li>Contact Us</li>
         </ul>
       </nav>
     </header>
