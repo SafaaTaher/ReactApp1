@@ -1,29 +1,60 @@
-// import { useEffect } from "react";
+
 import "./TheHeader.css"
+import Button from 'react-bootstrap/Button';
+import Container from 'react-bootstrap/Container';
+import { Link, NavLink } from "react-router";
 
 
-function TheHeader({headerLinks}){
+const NavLinks = [
+  {path:"/" ,name:"Home"},
+  {path:"/cart" ,name:"Cart"},
+  {path:"/category" ,name:"Category"},
+  {path:"/login" ,name:"Login"},
+  {path:"/productdetails" ,name:"ProductDetails"},
+  {path:"/register" ,name:"Register"},
+];
+function TheHeader(){
 
+  // return(
+  //   <header>
+  //     <nav>
+  //       <ul>
+  //         {NavLinks.map(
+  //             ({title , path}) =>{
+  //               return(
+  //                 <li key={path}>
+  //                   <a href={path}>{title}</a>
+  //                 </li>
+  //                 );
+  //             }
+  //           )
+  //         }
+  //       </ul>
+  //     </nav>
+  //   </header>
+  // );
 
-  
-  return(
+  return (
     <header>
-      <nav>
-        <ul>
-          {20 * 30}; 
-          {/* will display 600 in html */}
-          {headerLinks.map(
-              ({title , path}) =>{
-                return(
-                  <li key={path}>
-                    <a href={path}>{title}</a>
-                  </li>
-                  );
+      <Container>
+        <nav>
+          <ul className="nav-list">
+            {
+            NavLinks.map(
+              ({path,name}) => {
+                return (
+                  <li key={path} className="nav-item">
+                  <NavLink to={path}>
+                    {name}
+                  </NavLink>
+                </li>
+                );
               }
             )
-          }
-        </ul>
-      </nav>
+            }
+          </ul>
+        </nav>
+      </Container>
     </header>
   );
 }

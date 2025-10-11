@@ -1,7 +1,15 @@
-header{
+/* header{
+
   color: blueviolet;
 }
 ul{
   color:black;
 }
-span{color:red;}
+span{color:red;} */
+
+.nav-item a{
+  color:black
+}
+.nav-item a.active{
+color:var(--greeen);
+}

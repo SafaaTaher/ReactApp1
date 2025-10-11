@@ -1,5 +1,11 @@
 import "./TheFooter.css"
 function TheFooter(){
-  return <footer>My First Footer</footer> ;
+  return (
+    <footer>
+      <container>
+        <p className="text-center">React Project CopyRights</p>
+      </container>
+    </footer>
+  );
 }
 export default TheFooter ;
