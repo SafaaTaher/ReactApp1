@@ -6,6 +6,17 @@ ul{
   color:black;
 }
 span{color:red;} */
+header{
+  color:red;
+}
+header .custom-nav{
+  background-color: rgb(54, 5, 100);
+}
+
+header :global(.nav-list){
+  color: blue;
+
+}
 
 .nav-item a{
   color:black

@@ -1,8 +1,10 @@
 
-import "./TheHeader.css"
+import { useContext } from "react";
+import classes from "./TheHeader.module.css"
 import Button from 'react-bootstrap/Button';
 import Container from 'react-bootstrap/Container';
 import { Link, NavLink } from "react-router";
+import UserContext from "../../context/UserContext";
 
 
 const NavLinks = [
@@ -12,32 +14,16 @@ const NavLinks = [
   {path:"/login" ,name:"Login"},
   {path:"/productdetails" ,name:"ProductDetails"},
   {path:"/register" ,name:"Register"},
+  {path:"/admin" ,name:"Admin"},
 ];
 function TheHeader(){
 
-  // return(
-  //   <header>
-  //     <nav>
-  //       <ul>
-  //         {NavLinks.map(
-  //             ({title , path}) =>{
-  //               return(
-  //                 <li key={path}>
-  //                   <a href={path}>{title}</a>
-  //                 </li>
-  //                 );
-  //             }
-  //           )
-  //         }
-  //       </ul>
-  //     </nav>
-  //   </header>
-  // );
-
+  const userData = useContext(UserContext);
+  console.log("userData ---> ",userData);
   return (
-    <header>
+    <header className={classes["fhcolor"]}>
       <Container>
-        <nav>
+        <nav className={classes["custom-nav"]}>
           <ul className="nav-list">
             {
             NavLinks.map(
