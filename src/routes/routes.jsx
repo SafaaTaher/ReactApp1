@@ -14,6 +14,7 @@ import MainLayout from "@/Layout/MainLayout/MainLayout";
 import AuthLayout from "@/Layout/AuthLayout/AuthLayout";
 import Admin from "@/pages/Admin/Admin";
 import authMiddleware from "./middlewares/authMiddleware";
+import Products from "../pages/Products/Products";
 
 // import authMiddleware from "@/routes";
 
@@ -42,7 +43,16 @@ const router = createBrowserRouter([
         path: "category",
         Component: Category,
       },
-
+      {
+        path: "products",
+        Component: Products,
+        // children: [
+        //   {
+        //      path: "productdetails/:id",
+        //      Component: ProductDetails,
+        //   },
+        // ],
+      },
       {
         path: "productdetails/:id",
         Component: ProductDetails,
@@ -69,6 +79,11 @@ const router = createBrowserRouter([
       {
         path: "register",
         Component: Register,
+        action: async ({request})=>{
+          let formData = await request.formData();
+          const data = Object.fromEntries(formData.entries());
+          console.log("~ FormData : " , data);
+        }
       },
     ],
   },

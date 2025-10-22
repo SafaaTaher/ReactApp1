@@ -1,21 +1,25 @@
+import { Form, useActionData } from "react-router";
 import TheHeader from "../../components/TheHeader/TheHeader";
 import "./register.css";
 
 
 
 function Register(){
+  const data = useActionData();
+  console.log("Register ~ data :" , data);
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const formData = new FormData(e.target);
-    const data = Object.fromEntries(formData); // بيحول الداتا اللى راجعة ل اوبجيكت
-    console.log("handleSubmit ==> Data:", data);
-    // e.target.reset();
+  // const handleSubmit = (e) => {
+  //   e.preventDefault();
+  //   const formData = new FormData(e.target);
+  //   const data = Object.fromEntries(formData); // بيحول الداتا اللى راجعة ل اوبجيكت
+  //   console.log("handleSubmit ==> Data:", data);
+  //   // e.target.reset();
 
-  }
+  // }
 
   return(
-    <form onSubmit={handleSubmit}>
+    //onSubmit={handleSubmit}
+    <Form method="post">
       <div>
         <label htmlFor="user-name">User Name</label>
         <input type="text" name="userName" id="user-name" />
@@ -29,7 +33,7 @@ function Register(){
         <input type="password" name="userPassword" id="user-password" />
       </div>
       <button type="submit">Submit</button>
-    </form>
+    </Form>
     
   );
 }

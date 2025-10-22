@@ -12,7 +12,8 @@ const NavLinks = [
   {path:"/cart" ,name:"Cart"},
   {path:"/category" ,name:"Category"},
   {path:"/login" ,name:"Login"},
-  {path:"/productdetails" ,name:"ProductDetails"},
+    {path:"/products" ,name:"Products"},
+  // {path:"/productdetails" ,name:"ProductDetails"},
   {path:"/register" ,name:"Register"},
   {path:"/admin" ,name:"Admin"},
 ];

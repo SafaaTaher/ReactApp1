@@ -1,13 +1,18 @@
-import { useContext } from "react";
+// import { useContext } from "react";
 import TheHeader from "../../components/TheHeader/TheHeader";
 import  UserContext  from "../../context/UserContext";
+import { useSelector } from "react-redux";
 
 function Cart(){
-   const { user } = useContext(UserContext);
-  return(
+  //  const { user } = useContext(UserContext);
+  const {value : counterValue} = useSelector(
+    ({counter})=> counter
+  );
+  
+   return(
     <>
      <h2>Cart Page</h2>
-      <p>User name from context: {user}</p>
+      <p>counter :  {counterValue}</p>
     </>
     
   );
